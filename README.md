@@ -1,6 +1,6 @@
 # Lab_C - C Programming Lab Exercises
 
-This repository contains C programming exercises completed during lab sessions. The exercises are organized into four tasks, each focusing on different fundamental concepts of C programming.
+This repository contains C programming exercises completed during lab sessions. The exercises are organized into fourteen tasks, each focusing on different fundamental concepts of C programming.
 
 ## Repository Structure
 
@@ -10,6 +10,16 @@ Lab_C/
 ├── Task2/  - Conditional Statements (if-else)
 ├── Task3/  - Decision Making (if-else-if, nested if, switch-case)
 ├── Task4/  - Loops (while, for, do-while) & Problem Solving
+├── Task5/  - Functions & Pattern Printing
+├── Task6/  - Pointers
+├── Task7/  - Recursion
+├── Task8/  - Arrays
+├── Task9/  - Searching (Linear & Binary Search)
+├── Task10/ - Sorting (Bubble, Selection, Insertion)
+├── Task11/ - Arrays & Pointers, Dynamic Memory
+├── Task12/ - Strings
+├── Task13/ - Structures, Unions & Command-Line Arguments
+├── Task14/ - File Handling
 ```
 
 ---
@@ -253,6 +263,274 @@ After: x=10, y=5
 
 ---
 
+## Task 7: Recursion
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T7a.c` | **Factorial (Recursive & Non-recursive)** | Recursion with base case, iterative loop, user choice via `switch`, `unsigned long long` |
+| `T7b.c` | **Fibonacci Series (Recursive & Non-recursive)** | Recursive term function, iterative generation, user choice via `switch` |
+
+### Sample Outputs
+```bash
+# T7a.c
+Enter a non-negative integer (0 to 20): 5
+Choose the method (1 - Recursive, 2 - Non-recursive): 1
+Factorial of 5 (recursive) = 120
+
+# T7b.c
+Enter the number of terms (1 to 40): 10
+Choose the method (1 - Recursive, 2 - Non-recursive): 2
+Fibonacci series (non-recursive): 0 1 1 2 3 5 8 13 21 34
+```
+
+---
+
+## Task 8: Arrays
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T8a.c` | **Sum of Array Elements** | 1-D arrays, input validation, accumulation |
+| `T8b.c` | **Minimum & Maximum of an Array** | Separate `findMin()` / `findMax()` functions, passing arrays to functions |
+| `T8c.c` | **Matrix Transpose** | 2-D arrays, user-defined dimensions, nested loops |
+| `T8d.c` | **Matrix Sum & Product** | `addMatrices()` / `multiplyMatrices()`, dimension compatibility checks |
+
+### Sample Outputs
+```bash
+# T8a.c
+Enter the number of elements: 5
+Enter 5 elements: 10 20 30 40 50
+Sum of the elements = 150
+
+# T8b.c
+Enter the number of elements: 6
+Enter 6 elements: 12 45 7 89 23 56
+Minimum value = 7
+Maximum value = 89
+
+# T8c.c
+Enter the number of rows and columns (max 10 each): 2 3
+Enter the elements of the matrix:
+1 2 3
+4 5 6
+Transpose of the matrix:
+1   4
+2   5
+3   6
+
+# T8d.c
+Enter rows and columns of matrix A (max 10 each): 2 2
+Enter rows and columns of matrix B (max 10 each): 2 2
+Sum of the matrices:
+6   8
+10  12
+Product of the matrices:
+19  22
+43  50
+```
+
+---
+
+## Task 9: Searching
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T9a.c` | **Linear Search (Iterative & Recursive)** | Sequential search, recursion with index parameter, returns `-1` when not found |
+| `T9b.c` | **Binary Search (Iterative & Recursive)** | Divide and conquer, sorted input, `low`/`high`/`mid` |
+
+### Sample Outputs
+```bash
+# T9a.c
+Enter the number of elements: 5
+Enter 5 elements: 10 30 20 50 40
+Enter the element to search: 50
+Without recursion: 50 found at position 4
+With recursion: 50 found at position 4
+
+# T9b.c
+Enter the number of elements: 7
+Enter 7 elements in ascending order: 5 12 18 23 34 45 56
+Enter the element to search: 20
+Without recursion: 20 not found
+With recursion: 20 not found
+```
+
+---
+
+## Task 10: Sorting
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T10a.c` | **Bubble Sort** | Adjacent swaps, early exit when no swaps occur |
+| `T10b.c` | **Selection Sort** | Minimum selection, one swap per pass |
+| `T10c.c` | **Insertion Sort** | Key insertion, element shifting |
+
+### Sample Outputs
+```bash
+# T10a.c / T10b.c / T10c.c (same input and output)
+Enter the number of elements: 6
+Enter 6 elements: 64 25 12 22 11 90
+Sorted array: 11 12 22 25 64 90
+```
+
+---
+
+## Task 11: Arrays and Pointers
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T11a.c` | **Read via Pointer, Display via Array** | `scanf("%d", ptr + i)`, array indexing |
+| `T11b.c` | **Reverse Display Using a Pointer** | Pointer decrement, pointer comparison |
+| `T11c.c` | **Swap Using Pointers** | Pass-by-reference with `int *` parameters |
+| `T11d.c` | **Insert & Delete at a Position** | Array and size passed as pointers, element shifting, 1-based positions |
+| `T11e.c` | **Dynamic List of Real Numbers** | `malloc`, `realloc`, `free`, NULL checks |
+
+### Sample Outputs
+```bash
+# T11b.c
+Enter the number of elements: 5
+Enter 5 elements: 1 2 3 4 5
+Array in reverse order: 5 4 3 2 1
+
+# T11c.c
+Enter two integers: 10 20
+Before swapping: x = 10, y = 20
+After swapping: x = 20, y = 10
+
+# T11d.c
+Enter the number of elements: 5
+Enter 5 elements: 10 20 30 40 50
+Enter the element to insert and its position: 25 3
+Array after insertion: 10 20 25 30 40 50
+Enter the position of the element to delete: 2
+Array after deletion: 10 25 30 40 50
+
+# T11e.c
+Enter the size of the list: 3
+Enter 3 real numbers: 1.5 2.5 3.5
+Enter the new size of the list: 5
+Enter 2 more real numbers: 4.5 5.5
+Elements of the extended list: 1.50 2.50 3.50 4.50 5.50
+Memory released.
+```
+
+---
+
+## Task 12: Strings
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T12a.c` | **String Length, Reverse & Palindrome** | User-defined `myStrlen()`, `fgets`, reversing, case-sensitive palindrome check |
+| `T12b.c` | **Read & Copy into a Dynamic String** | `readAndCopy()`, `malloc`, `strcpy`, multi-word input |
+| `T12c.c` | **String Library Functions Demo** | `strlen`, `strcpy`, `strncpy`, `strcat`, `strcmp`, `strncmp`, `strchr`, `strrchr`, `strstr` |
+| `T12d.c` | **Insert & Delete Substring** | `insertSubstring()` / `deleteChars()`, shifting characters, 1-based positions |
+
+### Sample Outputs
+```bash
+# T12a.c
+Enter a string: Hello World
+Length of the string = 11
+Reversed string = dlroW olleH
+"Hello World" is not a palindrome.
+
+# T12b.c
+Enter a string: Hello World from C
+Source string      : Hello World from C
+Destination string : Hello World from C
+
+# T12c.c
+Enter the first string: banana
+Enter the second string: ban
+Enter a character to search for: a
+1. strlen : length of "banana" = 6, length of "ban" = 3
+5. strcmp : the first string is greater than the second string
+7. strchr : first 'a' in the first string is at position 2
+9. strstr : the second string is found in the first string at position 1
+
+# T12d.c
+Enter the main string: Hello World
+Enter the sub-string to insert: Beautiful 
+Enter the position to insert at: 7
+String after insertion: Hello Beautiful World
+Enter the position and number of characters to delete: 7 10
+String after deletion: Hello World
+```
+
+---
+
+## Task 13: Structures and Unions
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T13a.c` | **Complex Number Arithmetic** | `typedef struct`, functions returning structs, add / subtract / multiply |
+| `T13b.c` | **Student Records with Nested Date** | Nested structures, `readStudent()`, array of structures, formatted table |
+| `T13c.c` | **Union Demonstration** | `union` vs `struct` size, shared memory of members |
+| `T13d.c` | **Command-Line Arguments** | `argc`, `argv`, `strtol` for validating integer arguments |
+
+### Sample Outputs
+```bash
+# T13a.c
+Enter the first complex number (real imaginary): 3 4
+Enter the second complex number (real imaginary): 1 2
+Sum        = 4.00 + 6.00i
+Difference = 2.00 + 2.00i
+Product    = -5.00 + 10.00i
+
+# T13b.c
+Roll No  Name                 Date of Birth
+101      Ravi Kumar           15/08/2008
+102      Anita Sharma         03/12/2007
+
+# T13c.c
+Size of union Data    = 20 bytes
+Size of struct Record = 28 bytes
+All members of a union share the same memory address.
+
+# T13d.c
+$ ./T13d hello 5 world 7
+Program name: ./T13d
+Number of arguments passed: 4
+argv[1] = hello
+argv[2] = 5
+argv[3] = world
+argv[4] = 7
+Integer arguments found: 2, their sum = 12
+```
+
+---
+
+## Task 14: Files
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T14a.c` | **Copy File in Uppercase** | `fopen`, `fgetc`, `fputc`, `toupper`, error handling |
+| `T14b.c` | **Merge Two Files into a Third** | Sequential file copy, guard against overwriting input files |
+| `T14c.c` | **Random Access on Files** | `fseek`, `ftell`, `rewind`, `fread`, `fwrite`, `SEEK_SET` / `SEEK_END` |
+
+### Sample Outputs
+```bash
+# T14a.c  (input.txt contains: hello world)
+Enter the source file name: input.txt
+Enter the destination file name: output.txt
+File copied successfully with lowercase characters converted to uppercase.
+# output.txt now contains: HELLO WORLD
+
+# T14b.c
+Enter the first file name: file1.txt
+Enter the second file name: file2.txt
+Enter the name of the merged file: merged.txt
+Files merged successfully into 'merged.txt'.
+
+# T14c.c
+File size = 40 bytes (10 records of 4 bytes each)
+Enter the record number to read (1 to 10): 4
+Record 4 = 40 (file position after reading = 16)
+Enter a new value for record 4: 99
+File contents after update: 10 20 30 99 50 60 70 80 90 100
+Last record = 100
+```
+
+---
+
 ## How to Compile and Run
 
 ### Using GCC (Linux/macOS/WSL)
@@ -299,6 +577,24 @@ Get-ChildItem Task*/*.c | ForEach-Object {
 
 ---
 
+### Programs That Need Arguments or Files
+```bash
+# T13d.c takes command-line arguments
+gcc Task13/T13d.c -o T13d
+./T13d 10 20 30
+
+# T14a.c and T14b.c read existing text files from the current directory
+gcc Task14/T14a.c -o T14a
+echo "hello world" > input.txt
+./T14a
+
+# T14c.c creates numbers.dat itself
+gcc Task14/T14c.c -o T14c
+./T14c
+```
+
+---
+
 ## Learning Progression
 
 | Task | Focus Area | Difficulty |
@@ -309,6 +605,14 @@ Get-ChildItem Task*/*.c | ForEach-Object {
 | 4 | Loops, algorithms, problem solving | Intermediate |
 | 5 | Functions, modular programming | Intermediate |
 | 6 | Pointers, memory manipulation | Intermediate-Advanced |
+| 7 | Recursion | Intermediate |
+| 8 | Arrays, matrices | Intermediate |
+| 9 | Searching algorithms | Intermediate |
+| 10 | Sorting algorithms | Intermediate |
+| 11 | Arrays with pointers, dynamic memory | Intermediate-Advanced |
+| 12 | Strings and string manipulation | Intermediate-Advanced |
+| 13 | Structures, unions, command-line arguments | Intermediate-Advanced |
+| 14 | File handling, random access | Advanced |
 
 ---
 
