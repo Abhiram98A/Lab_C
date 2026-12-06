@@ -1,11 +1,8 @@
 /*Question: Write a C program to illustrate command-line arguments. */
 #include <stdio.h>
-#include <stdlib.h>
 
 int main(int argc, char *argv[]) {
-    int i, count = 0;
-    long sum = 0, value;
-    char *end;
+    int i;
 
     printf("Program name: %s\n", argv[0]);
     printf("Number of arguments passed: %d\n", argc - 1);
@@ -17,15 +14,9 @@ int main(int argc, char *argv[]) {
 
     for (i = 1; i < argc; i++) {
         printf("argv[%d] = %s\n", i, argv[i]);
-
-        value = strtol(argv[i], &end, 10);
-        if (end != argv[i] && *end == '\0') {
-            sum = sum + value;
-            count++;
-        }
     }
 
-    printf("Integer arguments found: %d, their sum = %ld\n", count, sum);
+    printf("End of command-line arguments.\n");
 
     return 0;
 }
@@ -41,7 +32,6 @@ Number of arguments passed: 3
 argv[1] = 10
 argv[2] = 20
 argv[3] = 30
-Integer arguments found: 3, their sum = 60
 
 #2
 $ ./T13d hello 5 world 7
@@ -51,7 +41,6 @@ argv[1] = hello
 argv[2] = 5
 argv[3] = world
 argv[4] = 7
-Integer arguments found: 2, their sum = 12
 
 #3
 $ ./T13d

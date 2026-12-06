@@ -20,7 +20,7 @@ void readStudent(Student *s) {
     printf("Roll No: ");
     scanf("%d", &s->rollNo);
     printf("Name: ");
-    scanf(" %49[^\n]", s->name);
+    scanf(" %[^\n]", s->name);
     printf("Date of Birth (dd mm yyyy): ");
     scanf("%d %d %d", &s->dob.day, &s->dob.month, &s->dob.year);
 }

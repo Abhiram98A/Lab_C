@@ -1,6 +1,6 @@
 # Lab_C - C Programming Lab Exercises
 
-This repository contains C programming exercises completed during lab sessions. The exercises are organized into fourteen tasks, each focusing on different fundamental concepts of C programming.
+This repository contains C programming exercises completed during lab sessions. The exercises are organized into eighteen tasks, each focusing on different fundamental concepts of C programming.
 
 ## Repository Structure
 
@@ -20,6 +20,10 @@ Lab_C/
 ├── Task12/ - Strings
 ├── Task13/ - Structures, Unions & Command-Line Arguments
 ├── Task14/ - File Handling
+├── Task15/ - Strong Numbers, Recursion (Fibonacci, GCD & LCM)
+├── Task16/ - Recursion (Power, Product), Number Printing, Towers of Hanoi
+├── Task17/ - 2's Complement, Recursion & Array Problems
+├── Task18/ - String Problems
 ```
 
 ---
@@ -531,6 +535,176 @@ Last record = 100
 
 ---
 
+## Task 15: Strong Numbers & Recursion
+
+A **strong number** is a number whose sum of the factorials of its digits equals the number itself (for example, 145 = 1! + 4! + 5!). Item (b) of the task sheet is this definition, so it is covered by `T15a.c`.
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T15a.c` | **Strong Numbers in an Interval** | `factorial()` and `isStrong()` functions, digit extraction, interval validation |
+| `T15c.c` | **Fibonacci Series Using Recursion** | Recursive term function, series printed for n terms |
+| `T15d.c` | **GCD & LCM Using Recursion** | Recursive Euclidean algorithm, `lcm = a / gcd * b` |
+
+### Sample Outputs
+```bash
+# T15a.c
+Enter the lower and upper limits of the interval: 1 50000
+Strong numbers between 1 and 50000: 1 2 145 40585
+
+# T15c.c
+Enter the number of terms (1 to 40): 10
+Fibonacci series: 0 1 1 2 3 5 8 13 21 34
+
+# T15d.c
+Enter two positive integers: 12 18
+GCD of 12 and 18 = 6
+LCM of 12 and 18 = 36
+```
+
+---
+
+## Task 16: Recursion & Number Printing
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T16a.c` | **Exponentiation & Product Using Recursion** | `power()` and `product()` (repeated addition), base cases, negative multiplier |
+| `T16b.c` | **Odd Numbers from 1 to N** | Loop with step 2, ascending output |
+| `T16c.c` | **Print A to B (Ascending or Descending)** | Direction chosen by comparing A and B, inclusive range |
+| `T16d.c` | **Towers of Hanoi** | Recursion with three rods, move counter passed by pointer |
+
+### Sample Outputs
+```bash
+# T16a.c
+Enter the base and a non-negative exponent: 2 10
+2 ^ 10 = 1024
+Enter two integers to multiply (second one between -10000 and 10000): 6 7
+6 * 7 = 42
+
+# T16b.c
+Enter the value of N: 20
+Odd numbers from 1 to 20: 1 3 5 7 9 11 13 15 17 19
+
+# T16c.c
+Enter two integers A and B: 7 3
+Descending order: 7 6 5 4 3
+
+# T16d.c
+Enter the number of disks (1 to 10): 3
+Move disk 1 from A to C
+Move disk 2 from A to B
+Move disk 1 from C to B
+Move disk 3 from A to C
+Move disk 1 from B to A
+Move disk 2 from B to C
+Move disk 1 from A to C
+Total number of moves = 7
+```
+
+---
+
+## Task 17: Recursion & Array Problems
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T17a.c` | **2's Complement of a Binary Number** | Binary string input, 1's complement, adding 1 with carry |
+| `T17b.c` | **Sum of Natural Numbers Using Recursion** | `sum(n) = n + sum(n - 1)`, base case |
+| `T17c.c` | **Remove Duplicates from an Array** | New array holds first occurrences, nested search |
+| `T17d.c` | **Merge Two Arrays** | First array followed by the second, into a third array |
+| `T17e.c` | **Common Elements Between Two Arrays** | Counts distinct values present in both arrays |
+| `T17f.c` | **Swap Adjacent Odd Numbers** | Single left-to-right pass, each swapped pair skipped |
+| `T17g.c` | **Subset Check for Arrays** | Every element of the second array must occur in the first |
+
+### Sample Outputs
+```bash
+# T17a.c
+Enter a binary number (up to 32 bits): 1011
+Original number  : 1011
+1's complement   : 0100
+2's complement   : 0101
+
+# T17b.c
+Enter a positive integer (1 to 10000): 10
+Sum of the first 10 natural numbers = 55
+
+# T17c.c
+Enter the number of elements: 8
+Enter 8 elements: 1 2 2 3 4 4 5 1
+New array without duplicates: 1 2 3 4 5
+
+# T17d.c
+Enter the sizes of the two arrays: 3 4
+Enter 3 elements of the first array: 1 2 3
+Enter 4 elements of the second array: 4 5 6 7
+Merged array: 1 2 3 4 5 6 7
+
+# T17e.c
+Enter the sizes of the two arrays: 5 4
+Enter 5 elements of the first array: 1 2 3 4 5
+Enter 4 elements of the second array: 4 5 6 7
+Number of common elements = 2
+Common elements: 4 5
+
+# T17f.c
+Enter the number of elements: 6
+Enter 6 elements: 1 3 4 5 7 8
+Array after swapping: 3 1 4 7 5 8
+
+# T17g.c
+Enter the sizes of the first (main) and second arrays: 6 4
+Enter 6 elements of the first array: 11 1 13 21 3 7
+Enter 4 elements of the second array: 11 3 7 1
+The second array is a subset of the first array.
+```
+
+---
+
+## Task 18: String Problems
+
+| File | Description | Key Concepts |
+|------|-------------|--------------|
+| `T18a.c` | **Maximum Occurring Character** | Frequency table, ties go to the character that appears first, spaces ignored |
+| `T18b.c` | **Remove Duplicate Characters** | `seen[256]` table, in-place compaction, case-sensitive |
+| `T18c.c` | **Smallest Window Containing All Characters of Another String** | Sliding window, character counts with multiplicity |
+| `T18d.c` | **Reverse the Words in a String** | Scanning from the end, extra spaces collapsed |
+| `T18e.c` | **Sort an Array of Names** | 2-D char array, case-insensitive comparison, bubble sort |
+
+### Sample Outputs
+```bash
+# T18a.c
+Enter a string: hello world
+Maximum occurring character is 'l' (3 times)
+
+# T18b.c
+Enter a string: programming
+String after removing duplicates: progamin
+
+# T18c.c
+Enter the main string: ADOBECODEBANC
+Enter the string of characters to find: ABC
+Smallest window: "BANC" (length 4)
+
+# T18d.c
+Enter a string: Welcome to C programming
+String with words reversed: programming C to Welcome
+
+# T18e.c
+Enter the number of names: 5
+Enter 5 names (one per line):
+Ravi
+Anita
+Kiran
+Bhanu
+Charan
+Names in sorted order:
+Anita
+Bhanu
+Charan
+Kiran
+Ravi
+```
+
+---
+
 ## How to Compile and Run
 
 ### Using GCC (Linux/macOS/WSL)
@@ -613,6 +787,10 @@ gcc Task14/T14c.c -o T14c
 | 12 | Strings and string manipulation | Intermediate-Advanced |
 | 13 | Structures, unions, command-line arguments | Intermediate-Advanced |
 | 14 | File handling, random access | Advanced |
+| 15 | Functions and recursion (strong numbers, GCD/LCM) | Intermediate |
+| 16 | Recursion (power, product, Towers of Hanoi) | Intermediate-Advanced |
+| 17 | Bit manipulation, recursion, array algorithms | Intermediate-Advanced |
+| 18 | String algorithms (sliding window, sorting, frequency tables) | Advanced |
 
 ---
 
